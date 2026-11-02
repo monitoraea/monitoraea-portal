@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import dayjs from 'dayjs';
 import 'dayjs/locale/pt-br'
 
@@ -21,7 +22,6 @@ import EDUCLI from './pages/EDUCLI/EDUCLI';
 import CECSA from './pages/CECSA/CECSA';
 import PPPZCM from './pages/PPPZCM/PPPZCM';
 import CIEA from './pages/CIEA/CIEA';
-import Risco from './pages/Risco/Risco';
 import ANPPEA from './pages/ANPPEA/';
 import Profile from './pages/Profile/';
 import Publications from './pages/Publications';
@@ -35,6 +35,9 @@ import SingleCIEA from  './pages/SingleCIEA';
 import SinglePPEA from  './pages/SinglePPEA';
 import SingleING from  './pages/SingleING';
 import SingleEC from  './pages/SingleEC';
+
+// o painel de risco climático (d3, mapa, dados) só é baixado ao abrir a página
+const Risco = lazy(() => import('./pages/Risco/Risco'));
 
 dayjs.locale('pt-br')
 
@@ -70,7 +73,7 @@ function App() {
         <Route path="/sobre/educom_clima" element={<EDUCLI />} />
         <Route path="/sobre/centros-nucleos-equipamentos" element={<CECSA />} />
         <Route path="/sobre/colegiados" element={<CIEA />} />
-        <Route path="/sobre/risco_climatico" element={<Risco />} />
+        <Route path="/sobre/risco_climatico" element={<Suspense fallback={<div style={{ minHeight: '70vh' }} />}><Risco /></Suspense>} />
         <Route path="/sobre/pppzcm" element={<PPPZCM />} />
         <Route path="/sobre/anppea" element={<ANPPEA />} />
         <Route path="/perfil/:identifier" element={<Profile />} />
