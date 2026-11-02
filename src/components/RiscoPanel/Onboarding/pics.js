@@ -1,0 +1,25 @@
+// ícones (conteúdo de <svg viewBox="0 0 24 24">) usados nos cartões da explicação
+export   const PIC={
+ drop:'<path d="M12 2c4.5 5.4 7 9.2 7 12.4A7 7 0 0 1 5 14.4C5 11.2 7.5 7.4 12 2z"/>',
+ river:'<path d="M2 8c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6-1v3c-1.5-1-3.5-1-6 1s-4.5 2-7 0-4.5-2-7 0zM2 15c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6-1v3c-1.5-1-3.5-1-6 1s-4.5 2-7 0-4.5-2-7 0z"/>',
+ spring:'<path d="M3 20h18v2H3zM12 4c3 3.6 4.5 6 4.5 8a4.5 4.5 0 0 1-9 0c0-2 1.5-4.4 4.5-8z"/>',
+ aquifer:'<path d="M2 4h20v3H2zM2 9h20v3H2z" opacity=".45"/><path d="M2 14h20v6H2z"/><circle cx="7" cy="17" r="1.2" fill="#fff"/><circle cx="12" cy="17" r="1.2" fill="#fff"/><circle cx="17" cy="17" r="1.2" fill="#fff"/>',
+ tree:'<path d="M12 2l6 8h-3l4 6h-6v6h-2v-6H5l4-6H6z"/>',
+ fish:'<path d="M2 12c3-4 7-5 11-5 3 0 5 2 6 3l3-3v10l-3-3c-1 1-3 3-6 3-4 0-8-1-11-5z"/>',
+ people:'<circle cx="8" cy="6" r="3"/><circle cx="16" cy="6" r="3"/><path d="M3 21v-6a5 5 0 0 1 10 0v6zM11 21v-6a5 5 0 0 1 10 0v6z"/>',
+ crop:'<path d="M11 22V9h2v13zM12 2c2 1.5 2.5 3.5 2 5.5-2-.4-3-1.7-2-5.5zM12 2c-2 1.5-2.5 3.5-2 5.5 2-.4 3-1.7 2-5.5zM12 9c2.8-.5 4.6.5 5 2.8-2.8.5-4.6-.5-5-2.8zM12 9c-2.8-.5-4.6.5-5 2.8 2.8.5 4.6-.5 5-2.8zM12 14c2.8-.5 4.6.5 5 2.8-2.8.5-4.6-.5-5-2.8zM12 14c-2.8-.5-4.6.5-5 2.8 2.8.5 4.6-.5 5-2.8z"/>',
+ city:'<path d="M2 22V11h6V3h8v8h6v11zM10 6v2h2V6zm3 0v2h2V6zm-3 4v2h2v-2zm3 0v2h2v-2zM4 14v2h2v-2zm14 0v2h2v-2z"/>',
+ sun:'<circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8-1.4 1.4zM15.6 17l1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4l2.8-2.8 1.4 1.4-2.8 2.8zM15.6 7l2.8-2.8 1.4 1.4-2.8 2.8z"/>',
+ rain:'<path d="M6 14a5 5 0 0 1 .6-10A6 6 0 0 1 18 6a4 4 0 0 1 0 8z"/><path d="M7 16l-1.5 4h2L9 16zm5 0l-1.5 4h2l1.5-4zm5 0l-1.5 4h2l1.5-4z"/>',
+ lowriver:'<path d="M2 18c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6-1v3c-1.5-1-3.5-1-6 1s-4.5 2-7 0-4.5-2-7 0z"/><path d="M11 3h2v8l3-3 1.4 1.4L12 14.8 6.6 9.4 8 8l3 3z"/>',
+ stump:'<path d="M7 12h10v8H7z"/><ellipse cx="12" cy="12" rx="5" ry="2"/><path d="M3 21h18v1.5H3z"/>',
+ leak:'<path d="M2 6h12v4H2z"/><path d="M14 4h3v8h-3z"/><path d="M15.5 14c1.5 1.8 2.3 3 2.3 4a2.3 2.3 0 0 1-4.6 0c0-1 .8-2.2 2.3-4z"/>',
+ dirty:'<path d="M12 2c4.5 5.4 7 9.2 7 12.4A7 7 0 0 1 5 14.4C5 11.2 7.5 7.4 12 2z"/><circle cx="10" cy="14" r="1.6" fill="#fff"/><circle cx="14" cy="16" r="1.2" fill="#fff"/><circle cx="13" cy="11.5" r="1" fill="#fff"/>',
+ tool:'<path d="M14.7 6.3a4 4 0 0 0 5 5L22 13.6 13.6 22l-2.3-2.3a4 4 0 0 0-5-5L2 10.4 10.4 2z"/>',
+ plan:'<path d="M4 2h12l4 4v16H4z"/><path d="M7 9h10v2H7zm0 4h10v2H7zm0 4h6v2H7z" fill="#fff"/>',
+ cycle:'<path d="M12 4a8 8 0 0 1 7.4 5H22l-3.5 4.5L15 9h2.2A6 6 0 0 0 6.3 10L4.4 9.3A8 8 0 0 1 12 4zM12 20a8 8 0 0 1-7.4-5H2l3.5-4.5L9 15H6.8a6 6 0 0 0 10.9-1l1.9.7A8 8 0 0 1 12 20z"/>',
+ talk:'<path d="M2 4h14v9H7l-5 4z"/><path d="M18 8h4v12l-4-3h-8v-2h8z"/>',
+ vote:'<path d="M3 12h18v10H3z"/><path d="M8 3h8v9H8z" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M10 7l1.5 1.5L14 6" stroke="currentColor" stroke-width="2" fill="none"/>',
+ think:'<circle cx="12" cy="9" r="7"/><path d="M9 17h6v2H9zm1 3h4v2h-4z"/>',
+ risk:'<path d="M12 2l11 20H1z"/><path d="M11 9h2v6h-2zm0 8h2v2h-2z" fill="#fff"/>'
+};

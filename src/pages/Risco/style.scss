@@ -205,3 +205,15 @@
 #processos {
   background: $green-2;
 }
+// PAINEL (RiscoPanel): largura e margens do painel original (.wrap: 1400px)
+section.risco-painel {
+  padding: 2rem 0 4rem;
+  background-color: #f2f5f8;
+
+  .risco-wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+}
