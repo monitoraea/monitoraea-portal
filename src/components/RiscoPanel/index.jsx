@@ -58,7 +58,7 @@ function MunSearch({ M, uf, onPick }) {
 
 function Panel({ data }) {
   const [root, setRoot] = useState(null);
-  const [cen, setCen] = useState('p');
+  const [cen, setCen] = useState('a');
   const [selId, setSelId] = useState('rc');
   const [layerId, setLayerId] = useState(null);
   const [uf, setUF] = useState('');
@@ -96,7 +96,8 @@ function Panel({ data }) {
                   <option value="">Brasil inteiro</option>
                   {Object.keys(UFN).sort((x, y) => UFN[x][1].localeCompare(UFN[y][1], 'pt')).map((u) => <option key={u} value={u}>{UFN[u][1]} ({u})</option>)}
                 </select>
-                <div className="seg" role="group" aria-label="Cenário de ameaça para 2050">
+                <div className="seg" role="group" aria-label="Cenário de ameaça">
+                  <button type="button" aria-pressed={cen === 'a'} onClick={() => setCen('a')}>Presente</button>
                   <button type="button" aria-pressed={cen === 'o'} onClick={() => setCen('o')}>2050 otimista</button>
                   <button type="button" aria-pressed={cen === 'p'} onClick={() => setCen('p')}>2050 pessimista</button>
                 </div>

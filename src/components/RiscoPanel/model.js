@@ -168,7 +168,7 @@ export function buildModel(raw, cen, meta) {
   function meaning(n) {
     if (n === EASH) return 'Parcela da capacidade adaptativa do município que vem do tema Educação ambiental.';
     if (n === EARC) return 'Quanto o RC-Água do município diminui por causa da Educação Ambiental (escala de 0 a 1).';
-    if (n.kind === 'rc') return `Quanto maior, maior o risco climático em água. Ameaça no cenário 2050 ${cen === 'o' ? 'otimista' : 'pessimista'}.`;
+    if (n.kind === 'rc') return `Quanto maior, maior o risco climático em água. Ameaça ${cen === 'a' ? 'no presente' : `no cenário 2050 ${cen === 'o' ? 'otimista' : 'pessimista'}`}.`;
     if (n.kind === 'vul') return 'Quanto maior, mais vulnerável é o município.';
     if (n.kind === 'ind') return `Quanto maior o valor, ${n.inv ? 'menor' : 'maior'} a ${n.dim.word}.`;
     return `Quanto maior, maior a ${n.dim.word}.`;
