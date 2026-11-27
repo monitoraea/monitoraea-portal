@@ -167,7 +167,7 @@ function PPPZCM() {
                     <button
                       onClick={() =>
                         window.open(
-                          "https://pppzcm-files.s3.us-east-2.amazonaws.com/PPPZCM.pdf",
+                          "https://pppzcm-files.s3.us-east-2.amazonaws.com/PPPZCM-3-edicao.pdf",
                           "_blank",
                         )
                       }
@@ -175,7 +175,7 @@ function PPPZCM() {
                       <div className={styles.image}>
                         <img src={download} />
                       </div>{" "}
-                      Baixe o documento do PPPZCM
+                      Baixe o documento do PPPZCM 3° edição
                     </button>
                   </div>
                 </div>
@@ -204,7 +204,7 @@ function PPPZCM() {
                   <button
                     onClick={() =>
                       window.open(
-                        "https://pppzcm-files.s3.us-east-2.amazonaws.com/PPPZCM.pdf",
+                        "https://pppzcm-files.s3.us-east-2.amazonaws.com/PPPZCM-3-edicao.pdf",
                         "_blank",
                       )
                     }
@@ -212,7 +212,7 @@ function PPPZCM() {
                     <div className={styles.image}>
                       <img src={download} />
                     </div>{" "}
-                    Baixe o documento do PPPZCM
+                    Baixe o documento do PPPZCM 3° edição 
                   </button>
                 </div>
               </div>
