@@ -8,7 +8,25 @@
 
   h2, h3, p { margin: 0; }
 
-  .intro { display: flex; flex-direction: column; row-gap: 1rem; line-height: 1.6; text-align: justify; }
+  .intro {
+    background: $white; border-radius: 24px; padding: 1.5rem;
+    display: flex; flex-direction: column; row-gap: .75rem;
+
+    p { font-size: $smallest-font; font-weight: 400; line-height: 1.7; color: $gray-1; }
+    p:first-child { font-size: $less-than-medium-font; color: $indigo; }
+
+    .temas-toggle {
+      align-self: flex-start; display: flex; gap: .75rem; align-items: center; cursor: pointer;
+      background: none; border: 1px solid $indigo; border-radius: $border-radius-full; padding: 6px 16px;
+      color: $indigo; font-family: inherit; font-size: $smallest-font; font-weight: 500;
+      &:hover { background: $indigo; color: $white; }
+    }
+
+    .temas {
+      list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem;
+      li { background: $cristal; color: $indigo; border-radius: $border-radius-full; padding: 4px 12px; font-size: $smallest-font; }
+    }
+  }
 
   .pill {
     align-self: flex-start;
@@ -25,13 +43,6 @@
     background: none; border: 0; cursor: pointer; font-family: inherit;
     color: $indigo; font-size: $smallest-font; font-weight: 500; text-decoration: underline; padding: 0;
     &:hover { color: $anil; }
-  }
-
-  .outline-btn {
-    align-self: flex-start;
-    border: 1px solid $indigo; border-radius: $border-radius-full;
-    color: $indigo; font-size: $smallest-font; font-weight: 500; padding: 8px 18px;
-    &:hover { background: $indigo; color: $white; }
   }
 
   // INSCRIÇÕES ABERTAS
@@ -59,6 +70,7 @@
     h3 { font-size: $medium-font; color: $indigo; }
     p { font-size: $smallest-font; color: $gray-1; }
     .meta { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font-size: $super-smallest-font; color: $gray-1; }
+    .meta strong { color: $indigo; font-weight: 600; }
     .cta {
       align-self: flex-start; margin-top: auto; background: $anil; color: $white;
       border-radius: $border-radius-full; font-size: $smallest-font; font-weight: 600; padding: 7px 16px;
@@ -89,13 +101,9 @@
     }
   }
 
-  // HISTÓRICO
-  .historico {
-    display: flex; flex-direction: column; row-gap: 1.25rem; scroll-margin-top: 1rem;
-    h2 { font-size: $more-than-big-font; color: $indigo; }
-    .grupo h3 { color: $indigo; margin-bottom: .5rem; }
-    ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; row-gap: .4rem; }
-    li a { color: $anil; text-decoration: underline; }
+  .contato {
+    text-align: center;
+    a { color: $anil; text-decoration: underline; }
   }
 
   @media screen and (max-width: 991px) {

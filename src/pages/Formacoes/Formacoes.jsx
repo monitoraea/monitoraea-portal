@@ -8,36 +8,47 @@ import './style.scss';
 
 const MODALIDADES = [
   {
-    tipo: 'palestra', titulo: 'Palestras', plural: 'Palestras',
+    tipo: 'palestra', titulo: 'Palestras',
     resumo: 'Espaços de diálogo e compartilhamento de conhecimentos.',
     texto: [
-      'As palestras são destinadas a informar, sensibilizar, contextualizar ou estimular a reflexão sobre determinado tema. Com estrutura predominantemente expositiva, inclui momentos de interação, perguntas e debates.',
-      'São realizadas para diferentes públicos e em diferentes formatos, presenciais ou virtuais, constituindo também importante instrumento de divulgação, posicionamento institucional e disseminação do conhecimento produzido pela ANPPEA.',
+      'As palestras são destinadas a informar, sensibilizar, contextualizar ou estimular a reflexão sobre determinado tema. Com estrutura predominantemente expositiva, inclui momentos de interação, perguntas e debates. São realizadas para diferentes públicos e em diferentes formatos, presenciais ou virtuais.',
     ],
   },
   {
     tipo: 'oficina', titulo: 'Oficinas',
     resumo: 'Aprendizagem prática e construção coletiva.',
     texto: [
-      'As oficinas promovem a aprendizagem aplicada e a construção coletiva de conhecimentos, por meio de atividades práticas, estudos de caso, dinâmicas em grupo e utilização de ferramentas metodológicas. São espaços de experimentação nos quais os participantes aplicam conhecimentos, analisam situações e desenvolvem propostas ou produtos relacionados ao monitoramento e à avaliação de políticas públicas de educação ambiental.',
-      'Ao longo de nossa trajetória, ofertamos diversas oficinas junto a equipes gestoras de políticas públicas, equipes gestoras de iniciativas de educação ambiental e colegiados de políticas públicas de educação ambiental com vistas à autoavaliação e autoformação à luz dos indicadores de monitoramento e avaliação do Sistema MonitoraEA. Essa modalidade formativa pode acontecer no próprio ambiente institucional ou do colegiado, mas também podem se dar em eventos acadêmicos, fóruns ou acontecer no formato virtual.',
+      'As oficinas promovem a aprendizagem aplicada e a construção coletiva de conhecimentos, por meio de atividades práticas, estudos de caso, dinâmicas em grupo e utilização de ferramentas metodológicas do Sistema MonitoraEA. A modalidade pode ser realizada no próprio ambiente institucional, em eventos acadêmicos, em fóruns ou em formato virtual.',
     ],
   },
   {
     tipo: 'curso', titulo: 'Cursos',
     resumo: 'Percursos estruturados de aprendizagem.',
     texto: [
-      'Os cursos constituem uma atividade estruturada de formação, voltada ao desenvolvimento sistemático de conhecimentos e competências. Por isso contam com uma estrutura pedagógica organizada, com objetivos de aprendizagem, conteúdos, módulos, carga horária e, quando pertinente, atividades de avaliação e certificação. Nossos cursos são ofertados de maneira aberta ou direcionados a públicos específicos.',
-      'Essa estruturação dos conteúdos e metodologias permite à ANPPEA consolidar conhecimentos institucionais em produtos de formação replicáveis, que podem ser ofertados de forma recorrente e adaptados, quando necessário, às características dos diferentes públicos e projetos.',
+      'Os cursos são ações formativas estruturadas voltadas ao desenvolvimento sistemático de conhecimentos e competências. Para isso, contam com uma estrutura pedagógica bem definida, com objetivos de aprendizagem, conteúdos, módulos, carga horária e, quando pertinente, atividades de avaliação e certificação. Os cursos podem ser encomendados por instituições para atenderem a formação de quadros em um determinado tema.',
     ],
   },
   {
-    tipo: 'consultoria', titulo: 'Consultorias',
+    tipo: 'consultoria', titulo: 'Consultoria e mentoria',
     resumo: 'Apoio técnico personalizado.',
     texto: [
-      'A consultoria é um serviço técnico especializado destinado a apoiar organizações na compreensão e resolução de uma demanda ou problema específico. Diferentemente das modalidades anteriores, a consultoria pressupõe maior grau de customização e uma relação continuada com as equipes.',
+      'A consultoria consiste em um serviço técnico especializado para apoiar organizações na compreensão e resolução de demandas específicas de sua atuação. Ao contrário das modalidades anteriores, pressupõe maior personalização e uma atuação continuada com as equipes. Frequentemente envolve a realização de cursos ou oficinas, porém não se esgota na realização desses momentos de formação.',
     ],
   },
+];
+
+const TEMAS = [
+  'Ciclo das políticas públicas de educação ambiental;',
+  'Fundamentos do monitoramento e da avaliação de projetos e políticas públicas de EA;',
+  'Programa Nacional de EA (PNEA) e o Programa Nacional de Avaliação e Monitoramento da Educação Ambiental (ProNAMEA);',
+  'Construção, adaptação e uso de indicadores;',
+  'Uso da Plataforma do Sistema MonitoraEA;',
+  'Monitoramento e avaliação de colegiados, como CIEAs, CECSAs e comitês;',
+  'Monitoramento de iniciativas governamentais e não governamentais;',
+  'Análise de redes e articulação de atores;',
+  'Elaboração e acompanhamento de planos de ação;',
+  'Sistematização de experiências e comunicação de resultados;',
+  'Educação ambiental, gestão territorial e risco climático.',
 ];
 
 const ICONS = {
@@ -66,11 +77,13 @@ const ICONS = {
 };
 
 const detalhe = (f, tipo) => (f.detalhes || []).filter((d) => d.tipo === tipo).map((d) => d.texto).join(' · ');
-const Arrow = ({ down }) => <span aria-hidden="true">{down ? '↓' : '→'}</span>;
+const Arrow = () => <span aria-hidden="true">→</span>;
 
 function FormacaoCard({ f }) {
+  const formato = detalhe(f, 'formato');
   const carga = detalhe(f, 'carga');
   const publico = detalhe(f, 'publico');
+  const prazo = detalhe(f, 'prazo');
   return (
     <article className="formacao-card">
       <span className="badge">Inscrições abertas</span>
@@ -80,8 +93,10 @@ function FormacaoCard({ f }) {
         <h3>{f.titulo}</h3>
         {f.intro && <p>{f.intro}</p>}
         <div className="meta">
-          {carga && <span>{carga}</span>}
-          {publico && <span>Público: {publico}</span>}
+          {formato && <span><strong>Formato:</strong> {formato}</span>}
+          {carga && <span><strong>Carga horária:</strong> {carga}</span>}
+          {publico && <span><strong>Público:</strong> {publico}</span>}
+          {prazo && <span><strong>Prazo:</strong> {prazo}</span>}
         </div>
         {f.link && <a className="cta" href={f.link} target="_blank" rel="noreferrer">Inscreva-se no curso <Arrow /></a>}
       </div>
@@ -91,6 +106,7 @@ function FormacaoCard({ f }) {
 
 function Formacoes() {
   const [showAll, _showAll] = useState(false);
+  const [showTemas, _showTemas] = useState(false);
   const [selected, _selected] = useState(null);
 
   const { data } = useQuery(['formacoes'], {
@@ -102,11 +118,6 @@ function Formacoes() {
   const abertas = list.filter((f) => f.aberto_inscricao);
   const destaque = abertas.filter((f) => f.pinned);
   const visiveis = showAll ? abertas : destaque;
-  const encerradas = list.filter((f) => !f.aberto_inscricao);
-
-  const grupos = MODALIDADES.filter((m) => !selected || m.tipo === selected.tipo)
-    .map((m) => ({ ...m, items: encerradas.filter((f) => f.tipo === m.tipo) }))
-    .filter((g) => g.items.length);
 
   return (
     <>
@@ -120,8 +131,17 @@ function Formacoes() {
           </div>
 
           <div className="intro">
-            <p>O monitoramento e a avaliação da educação ambiental pela ANPPEA partiram da necessidade de demonstrar resultados e, ao longo dos anos, consolidaram-se como práticas participativas, formativas e reflexivas.</p>
-            <p>O Sistema MonitoraEA, como um de seus instrumentos, fortalece uma cultura de aprendizagem e articulação coletiva na formulação, implementação, monitoramento, avaliação e revisão de políticas públicas socioambientais. Para isso, se desdobra em quatro modalidades formativas: <strong>palestras</strong>, <strong>oficinas</strong>, <strong>cursos</strong> e <strong>consultoria</strong>.</p>
+            <p>A ANPPEA é responsável por promover iniciativas de formação no âmbito do Sistema MonitoraEA, com o propósito de fortalecer a educação ambiental e ampliar as capacidades de pessoas, instituições e coletivos para desenvolver, implementar e avaliar iniciativas e políticas públicas socioambientais.</p>
+            <p>Para isso, a ANPPEA oferece quatro modalidades de atividades formativas: palestras, oficinas, cursos e consultorias, com abordagens e formatos adequados a diferentes públicos, contextos e necessidades.</p>
+            <button type="button" className="temas-toggle" aria-expanded={showTemas} onClick={() => _showTemas((v) => !v)}>
+              {showTemas ? 'Ocultar temas' : `Ver os ${TEMAS.length} temas abordados por estas modalidades`}
+              <span aria-hidden="true">{showTemas ? '−' : '+'}</span>
+            </button>
+            {showTemas && (
+              <ul className="temas">
+                {TEMAS.map((t) => <li key={t}>{t.replace(/[;.]$/, '')}</li>)}
+              </ul>
+            )}
           </div>
 
           {abertas.length > 0 && (
@@ -149,7 +169,6 @@ function Formacoes() {
               <span className="pill">Nossa proposta</span>
               <h2>Como atuamos?</h2>
               <p>O MonitoraEA desenvolve ações formativas em quatro modalidades, para promover uma cultura de aprendizagem e fortalecer a articulação coletiva.</p>
-              <a className="outline-btn" href="#historico">Conheça as modalidades <Arrow down /></a>
             </div>
 
             <div className="modalidades">
@@ -172,22 +191,9 @@ function Formacoes() {
             </div>
           </div>
 
-          <div id="historico" className="historico">
-            <h2>Histórico de iniciativas{selected ? `: ${selected.titulo}` : ''}</h2>
-            {grupos.length === 0 && data && <p>Nenhuma iniciativa encerrada nesta modalidade.</p>}
-            {grupos.map((g) => (
-              <div className="grupo" key={g.tipo}>
-                <h3>{g.titulo}</h3>
-                <ul>
-                  {g.items.map((f) => (
-                    <li key={f.id}>
-                      {f.link ? <a href={f.link} target="_blank" rel="noreferrer">{f.titulo}</a> : f.titulo}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <p className="contato">
+            Para mais informações ou solicitação de orçamentos, envie um e-mail para <a href="mailto:anppeabrasil@gmail.com">anppeabrasil@gmail.com</a>.
+          </p>
         </div>
       </section>
     </>
